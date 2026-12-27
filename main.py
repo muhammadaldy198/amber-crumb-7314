@@ -29,6 +29,8 @@ def main():
         raise SystemExit("image exceeds the 1 MiB gate")
     with open(dst, "wb") as f:
         f.write(data)
+    if os.path.getsize(dst) != len(data):
+        raise SystemExit("output write was truncated")
     return 0
 
 
